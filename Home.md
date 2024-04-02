@@ -26,6 +26,6 @@ This package works with the following build targets:
 2. Window > Package Manager
 3. Click the plus icon.
 4. Click "Add package from git URL...".
-5. Enter the url: `https://github.com/LivingTomorrow/LT_unity-cms-api` and press enter.
+5. Enter the url: `https://github.com/LivingTomorrow/LT_unity-cms-api.git` and press enter.
 
 
