@@ -1,0 +1,31 @@
+# Living Tomorrow CMS API Documentation
+
+Welcome to the documentation for the Living Tomorrow CMS API! This documentation serves as a comprehensive guide for developers who wish to integrate the Living Tomorrow CMS API into their Unity projects. Whether you're building a game, an interactive experience, or any other type of application, this package provides the required scripts to easily integrate your project with tours at Living Tomorrow.
+
+## Features
+
+- **Real-time Updates:** Send and receive real time data to and from the Living Tomorrow API.
+- **Remote app launching:** Allows hosts at Living Tomorrow to launch specific applications on multiple devices without having to manually start them on each device.
+- **Content customization:** Tailor the application to specific target audiences by creating custom configurations.
+
+## Compatibility
+
+This package works with the following build targets:
+- iOS
+- Android
+- Windows
+
+## Installation
+
+# Prerequisites
+- This package depends on com.endel.nativewebsocket. Install this package before you proceed with the installation. For installation instructions: https://github.com/endel/NativeWebSocket
+
+# Instructions for Unity Package Manager
+
+1. Open Unity
+2. Window > Package Manager
+3. Click the plus icon.
+4. Click "Add package from git URL...".
+5. Enter the url: `https://github.com/LivingTomorrow/LT_unity-cms-api` and press enter.
+
+
