@@ -1,6 +1,6 @@
 # Getting Started
 
-After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation).
+After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation). In this tutorial we will use a new Unity project using the '3D Core' template. We use the 2021.3.14f1 editor. However, it should not be an issue if you are following along using an existing project or if you are using a different Unity editor version.
 
 ## 'LivingTomorrow' Folder
 To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder where you can place Living Tomorrow related assets. This tutorial assumes that you have made the 'LivingTomorrow' folder because you wish to follow along, but this is not required.
@@ -51,4 +51,6 @@ After you have created and configured all of the 'SequenceConfig' assets, find t
 ![Screenshot 2024-04-02 180622](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/a614f8e9-541b-48ca-ab4e-231a642ef80b)
 
 Please note that the order of the 'Sequences' is important. This should correspond with the order of the states of your application.
+
+![Screenshot 2024-04-02 182157](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/a72e0094-af34-48e2-bf30-6b41367b26d0)
 
