@@ -2,18 +2,17 @@
 
 After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation).
 
-## Folder
-To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder for creating Living Tomorrow related assets. This tutorial assumes that you made the 'LivingTomorrow' folder, but you may also choose to use your own folder structure convention.
-
+## 'LivingTomorrow' Folder
+To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder where you can place Living Tomorrow related assets. This tutorial assumes that you have made the 'LivingTomorrow' folder so it's easier to follow along, but this is not required.
 
 ## Creating 'Demo Settings' asset
-Inside the 'LivingTomorrow' folder we will create a 'Demo Settings' asset. While in the 'LivingTomorrow' folder, right click in in the project window.
+Inside the 'LivingTomorrow' folder we will create a 'Demo Settings' asset. While in the 'LivingTomorrow' folder, right click in in the project window. Notice the context menu called 'LivingTomorrow' under 'Create'.
 
 ![Screenshot 2024-04-02 162032](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/647cc32a-b6bd-433f-be75-1ea549509352)
 
-Click 'Create > LivingTomorrow > Demo Settings'. Type a name for the asset, or leave the default name. For this tutorial we will use the default name: 'DemoSettings'. Now open the asset in the inspector.
+Click 'Create > LivingTomorrow > Demo Settings'. Choose a name for the asset, or leave the default name. For this tutorial we will use the default name: 'DemoSettings'. Now open the asset in the inspector.
 
-You will notice that there are some error messages in the inspector window. This is because some required fields are not set. These fields are required to if you wish to test your application using the a real API.  If Living Tomorrow has provided you with the required API urls and demo id, you can fill these in now. For this tutorial we will not be using a real API, so we will be leaving these fields blank. We will also check 'Stand Alone Mode' so we can test without having to use the real API. Set 'Current Auth Type' to 'Client'.
+You will notice that there are some error messages in the inspector window. This is because some required fields are not set. These fields are required to if you wish to test your application using the a real API.  If Living Tomorrow has provided you with the required API URLs and a demo id, you can fill these in now. For this tutorial we will not be using a real API, so we will be leaving these fields blank. We will also check 'Stand Alone Mode' so we can test without having to use the real API. Set 'Current Auth Type' to 'Client'.
 
 ![Screenshot 2024-04-02 163428](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/953b7307-f239-4ce1-9160-9d548b69bb51)
 
@@ -51,5 +50,5 @@ After you have created and configured all of the 'SequenceConfig' assets, find t
 
 ![Screenshot 2024-04-02 180622](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/a614f8e9-541b-48ca-ab4e-231a642ef80b)
 
-Please note that the order of the 'Sequences' matters. This should correspond with the order of the states of your application.
+Please note that the order of the 'Sequences' is important. This should correspond with the order of the states of your application.
 
