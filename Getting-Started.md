@@ -3,7 +3,7 @@
 After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation).
 
 ## 'LivingTomorrow' Folder
-To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder where you can place Living Tomorrow related assets. This tutorial assumes that you have made the 'LivingTomorrow' folder so it's easier to follow along, but this is not required.
+To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder where you can place Living Tomorrow related assets. This tutorial assumes that you have made the 'LivingTomorrow' folder because you wish to follow along, but this is not required.
 
 ## Creating 'Demo Settings' asset
 Inside the 'LivingTomorrow' folder we will create a 'Demo Settings' asset. While in the 'LivingTomorrow' folder, right click in in the project window. Notice the context menu called 'LivingTomorrow' under 'Create'.
