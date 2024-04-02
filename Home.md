@@ -17,10 +17,10 @@ This package works with the following build targets:
 
 ## Installation
 
-# Prerequisites
+### Prerequisites
 - This package depends on com.endel.nativewebsocket. Install this package before you proceed with the installation. For installation instructions: https://github.com/endel/NativeWebSocket
 
-# Instructions for Unity Package Manager
+### Instructions for Unity Package Manager
 
 1. Open Unity
 2. Window > Package Manager
