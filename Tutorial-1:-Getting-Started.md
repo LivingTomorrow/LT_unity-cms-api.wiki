@@ -52,5 +52,6 @@ After you have created and configured all of the 'SequenceConfig' assets, find t
 
 Please note that the order of the 'Sequences' is important. This should correspond with the order of the states of your application.
 
-![Screenshot 2024-04-02 182157](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/a72e0094-af34-48e2-bf30-6b41367b26d0)
+## Conclusion
+In this tutorial, you learned how to set up a Unity project to integrate with the Living Tomorrow CMS API. You learned the process of creating essential assets such as 'Demo Settings', 'GameConfig', 'SceneConfig', and 'SequenceConfig', and how to configure them for communication with the API.
 
