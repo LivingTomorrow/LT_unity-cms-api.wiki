@@ -82,4 +82,4 @@ public class LoadingUIHandler : MonoBehaviour
 If you run the application again you will see that the canvas gets disabled after the loading procedure has finished.
 
 ## Conclusion
-We have created a basic implementation of a loading screen using the loading data received from 'LT_CMS'. It is important when you integrate your application with Living Tomorrow to display the loading procedure in some way, so that it's easier to troubleshoot when something goes wrong.
+We have created a basic implementation of a loading screen using the loading data received from 'LT_CMS'. It is important to display the loading procedure in some way when you integrate your application with Living Tomorrow , so that it's easier to troubleshoot when something goes wrong.
