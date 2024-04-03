@@ -40,4 +40,46 @@ Find the Canvas in the hierarchy window and open it in the inspector. Add a new 
 
 ![Screenshot 2024-04-03 124747](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/efc377d4-94eb-4383-81be-e1aa3d5b5859)
 
+Now you can press the play button to test the application. Notice the changing text.
 
+![afbeelding](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/d22caecc-22fa-4620-9d88-49137cca08d8)
+
+We will make a small change to the 'LoadingUIHandler' script so that the canvas disappears after the loading procedure has completed.
+
+> LoadingUIHandler.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using TMPro;
+using UnityEngine;
+
+public class LoadingUIHandler : MonoBehaviour
+{
+    public TextMeshProUGUI loadingText;
+
+    void Start()
+    {
+        LivingTomorrowGameManager.OnLoadProgressUpdateEvent.AddListener(HandleGameManagerLoadProgressUpdate);
+        LivingTomorrowGameManager.OnLoadingDone.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleGameManagerLoadProgressUpdate(string msg, int progress, int maxProgress)
+    {
+        loadingText.SetText($"{msg} {progress}/{maxProgress})");
+    }
+
+    private void HandleLoadingDone(XRConfig xrConfig)
+    {
+        transform.gameObject.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        LivingTomorrowGameManager.OnLoadProgressUpdateEvent.RemoveListener(HandleGameManagerLoadProgressUpdate);
+        LivingTomorrowGameManager.OnLoadingDone.RemoveListener(HandleLoadingDone);
+    }
+}
+```
+If you run the application again you will see that the canvas gets disabled after the loading procedure has finished.
+
+## Conclusion
+We have created a basic implementation of a loading screen using the loading data received from 'LT_CMS'. It is important when you integrate your application with Living Tomorrow to display the loading procedure in some way, so that it's easier to troubleshoot when something goes wrong.
