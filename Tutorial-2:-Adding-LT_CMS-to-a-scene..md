@@ -20,4 +20,4 @@ Click the arrow next to 'LT_CMS(Clone)' to reveal the object children. Find an o
 
 ## Conclusion
 
-Now the project configuration has been completed. After having added the 'LT_CMS' to a scene and the configuration objects have been created, we can start interacting with the API.
+Now the project configuration has been completed. After having added the 'LT_CMS' to a scene, we can start interacting with the API.
