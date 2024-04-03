@@ -17,3 +17,7 @@ Notice that a new object called 'LT_CMS(Clone)' has been added to the scene.
 Click the arrow next to 'LT_CMS(Clone)' to reveal the object children. Find an object called 'GameManager'. Click on it to view it in the inspector. Find a script component called 'Living Tomorrow Game Manager'. You may notice that there are two error messages. These errors appear because we need to assign objects to the 'Game Config' and 'Demo Settings' fields. For this we can use the objects we created in the previous tutorial. After you have assigned these objects, the error messages should disappear.
 
 ![Screenshot 2024-04-03 104655](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/373071d2-d48d-4b8b-8120-fe2ce966a40b)
+
+## Conclusion
+
+Now the project configuration has been completed. After having added the 'LT_CMS' to a scene and the configuration objects have been created, we can start interacting with the API.
