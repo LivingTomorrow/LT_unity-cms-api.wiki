@@ -50,7 +50,7 @@ public class DeviceNameHandler : MonoBehaviour
 
 This script listens to the 'HandleRequireNameInputEvent' and posts a device name as soon as it gets triggered. Add this script as a component to a GameObject in you scene. The 'Device Name' can be changed in the editor. 
 
-The above script is a very simple implementation created to demonstrate how and when to post a device name, but in a real application you should create a GUI to allow the host to configure the device name in a user friendly way. An example of what this looks like for one of the VR applications at Living Tomorrow:
+The above script is a very simple implementation created to demonstrate how and when to post a device name, but in a real application you should create a GUI to allow the host to configure the device name in a user friendly way. This is an example of what it looks like for one of the VR applications at Living Tomorrow:
 
 ![Screenshot 2024-04-03 164323](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/27bb6e49-896a-4e65-9dbe-3c107edaaad3)
 
