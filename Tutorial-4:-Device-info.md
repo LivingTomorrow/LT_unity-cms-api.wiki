@@ -57,7 +57,7 @@ The above script is a very simple implementation created to demonstrate how and 
 If you are finished testing 'HandleRequireNameInputEvent' you can uncheck the 'Simulate Empty Name' field of 'DeviceInfo'. Otherwise, 'OnRequireNameInputEvent' will always be triggered while in 'Stand Alone Mode'. This means that you have to post the device name each time you start the application in 'Stand Alone Mode'. When using the real API, you will only need to post the device name the first time the application is launched on a device.
 
 ## Naming convention
-The naming convention for device names is as follows:
+We suggest that you follow this naming convention for device names:
 
 - **{Abbreviated or shortened model name} + {number}** _For production devices. For example: 'Q01' for a Meta Quest with a label of '1'._
 - **{Abbreviated or shortened model name} + {DEV} + {number(optional)}** _For development devices. For example: 'QPDEV' for a Meta Quest Pro used for development._
