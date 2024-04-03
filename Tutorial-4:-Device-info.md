@@ -13,4 +13,59 @@ You can now run the application.
 
 Now the loading procedure will not progress past the first step. To be able to proceed, your application must post a device name.
 
+## Posting a device name
+
+We will create a new script to post the device name to the API. Name this script "DeviceNameHandler" and place it in "Assets/LivingTomorrow/Scripts".
+
+> DeviceNameHandler.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using UnityEngine;
+
+public class DeviceNameHandler : MonoBehaviour
+{
+    public string DeviceName = "DPC";
+    private void Start()
+    {
+        {
+            DeviceInfo.Instance.OnRequireNameInputEvent.AddListener(HandleRequireNameInputEvent);
+        }
+        
+    }
+
+    private void HandleRequireNameInputEvent()
+    {
+        DeviceInfo.Instance.SetDeviceNameInGame(DeviceName);
+    }
+
+    private void OnDestroy()
+    {
+        if (DeviceInfo.hasInstance)
+        {
+            DeviceInfo.Instance?.OnRequireNameInputEvent.RemoveListener(HandleRequireNameInputEvent);
+        }
+    }
+}
+```
+
+This script listens to the 'HandleRequireNameInputEvent' and posts a device name as soon as it gets triggered. Add this script as a component to a GameObject in you scene. The 'Device Name' can be changed in the editor. 
+
+The above script is a very simple implementation created to demonstrate how and when to post a device name, but in a real application you should create a GUI to allow the host to configure the device name in a user friendly way. An example of what this looks like for one of the VR applications at Living Tomorrow:
+
+![Screenshot 2024-04-03 164323](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/27bb6e49-896a-4e65-9dbe-3c107edaaad3)
+
+If you are finished testing 'HandleRequireNameInputEvent' you can uncheck the 'Simulate Empty Name' field of 'DeviceInfo'. Otherwise, 'OnRequireNameInputEvent' will always be triggered while in 'Stand Alone Mode'. This means that you have to post the device name each time you start the application in 'Stand Alone Mode'. When using the real API, you will only need to post the device name the first time the application is launched on a device.
+
+## Naming convention
+The naming convention for device names is as follows:
+
+- **{Abbreviated or shortened model name} + {number}** _For production devices. For example: 'Q01' for a Meta Quest with a label of '1'._
+- **{Abbreviated or shortened model name} + {DEV} + {number(optional)}** _For development devices. For example: 'QPDEV' for a Meta Quest Pro used for development._
+- **{DPC} + {number(optional)}** _For when working in the editor. 'DPC' stand for 'development personal computer'._
+
+## Conclusion
+Now that your application is able to post a device name, the host at Living Tomorrow will be able to identify which devices are running your application.
+
+
+
 
