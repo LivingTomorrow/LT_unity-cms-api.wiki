@@ -6,7 +6,7 @@ Welcome to the documentation for the Living Tomorrow CMS API! This documentation
 
 - **Real-time Updates:** Send and receive real time data to and from the Living Tomorrow API.
 - **Remote app launching:** Allows hosts at Living Tomorrow to launch specific applications on multiple devices without having to manually start them on each device.
-- **Content customization:** Tailor the application to specific target audiences by creating custom configurations.
+- **Content customization:** Tailor the application to specific target audiences by downloading custom configurations.
 
 ## Compatibility
 
