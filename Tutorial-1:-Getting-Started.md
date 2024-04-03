@@ -1,5 +1,3 @@
-# Getting Started
-
 After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation). In this tutorial we will use a new Unity project using the '3D Core' template. We use the 2021.3.14f1 editor. However, it should not be an issue if you are following along using an existing project or if you are using a different Unity editor version.
 
 ## 'LivingTomorrow' Folder
