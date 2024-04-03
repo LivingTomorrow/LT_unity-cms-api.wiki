@@ -1,4 +1,4 @@
-After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation). In this tutorial we will use a newly created Unity project using the '3D Core' template. We use the 2021.3.14f1 editor. However, if you're working with an existing project or a different Unity editor version, you should still be able to follow along without any issues.
+After you have installed the Living Tomorrow CMS API package into your Unity project using the Unity Package Manager, you can start setting up your project to work with the Living Tomorrow API. If you have not installed this package yet, please follow the [installation guide](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki#installation). In this tutorial we will use a new Unity project created using the '3D Core' template. We use the 2021.3.14f1 editor. However, if you're working with an existing project or a different Unity editor version, you should still be able to follow along without any issues.
 
 ## 'LivingTomorrow' Folder
 To start the setup, we recommend that you create a dedicated 'LivingTomorrow' folder inside the 'Assets' folder where you can place Living Tomorrow related assets. This tutorial assumes that you have made the 'LivingTomorrow' folder because you wish to follow along, but this is not required.
@@ -52,4 +52,6 @@ Please note that the order of the 'Sequences' is important. This should correspo
 
 ## Conclusion
 In this tutorial, you learned how to set up a Unity project to integrate with the Living Tomorrow CMS API. You learned the process of creating essential assets such as 'Demo Settings', 'GameConfig', 'SceneConfig', and 'SequenceConfig', and how to configure them for communication with the API.
+
+[Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-2:-Adding-LT_CMS-to-a-scene.)
 
