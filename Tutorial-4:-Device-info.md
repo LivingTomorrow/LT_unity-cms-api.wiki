@@ -66,6 +66,7 @@ We suggest that you follow this naming convention for device names:
 ## Conclusion
 Now that your application is able to post a device name, the host at Living Tomorrow will be able to identify which devices are running your application.
 
+[Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-5:-Receiving-and-sending-commands)
 
 
 
