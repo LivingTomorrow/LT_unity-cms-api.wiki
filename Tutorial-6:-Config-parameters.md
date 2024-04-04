@@ -59,6 +59,270 @@ Run the application. You will see that the 'Volume' has changed to 0.3 after the
 
 ## Adding a scene parameter
 
+Find the 'SampleScene' asset in 'Assets/LivingTomorrow/Config/Scenes' and open it in the inspector. We will create a parameter to allow a chosen 3D shape to be loaded into the scene. To do this, we will add an element to 'String Parameters'. Fill in the fields:
 
+![afbeelding](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/25b81e00-f02a-40b2-836b-7d7efb07b10d)
 
+We have provided the option to choose between a cube, sphere and triangle with a default value of 'cube'.
+For a 'String Parameter' it is important to understand that the 'Options' field refers to the options of a drop down menu. This dropdown menu can be used by employees at Living Tomorrow on specialized dashboard to change the value of the parameter.
+
+## Getting a scene parameter value
+
+We can test the 'shape' scene parameter by modifying the 'TimelineManagerSampleScene' script. To retrieve the parameter, use the 'GetStringParam' method. After getting the value of the 'shape' parameter, we can use a switch statement to determine which shape needs to be spawned. The modified script:
+
+> TimelineManagerSampleScene.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class TimelineManagerSampleScene : TimelineManagerBase
+{
+    protected override void Start()
+    {
+        base.Start();
+        LivingTomorrowGameManager.OnLoadingDone?.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleLoadingDone(XRConfig config)
+    {
+        SendSequenceStatus("Loading");
+        LoadSceneObjects();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        LivingTomorrowGameManager.OnLoadingDone?.RemoveListener(HandleLoadingDone);
+    }
+
+    private void LoadSceneObjects()
+    {
+        var shapeName = GetStringParam("shape");
+        if (shapeName != null)
+        {
+            GameObject shape = null;
+
+            switch (shapeName)
+            {
+                case "cube":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    break;
+                case "sphere":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    break;
+                case "cylinder":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    break;
+                default:
+                    Debug.LogError("Invalid shape name: " + shapeName);
+                    break;
+            }
+
+            if (shape != null)
+            {
+                shape.transform.position = Vector3.zero; // Set the position to the scene origin
+            }
+        }
+        else
+        {
+            Debug.LogError("Shape parameter is not provided!");
+        }
+
+        SendSequenceStatus("WaitForStart");
+    }
+
+    protected override void PlayCommand()
+    {
+        base.PlayCommand();
+        var sequenceName = _sequenceStatus?.sequenceName;
+        switch (sequenceName)
+        {
+            case "WaitForStart":
+                SendSequenceStatus("Playing");
+                StartCoroutine(PlayAnimation());
+                break;
+            case "WaitForEnd":
+                SendSequenceStatus("Ended");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator PlayAnimation()
+    {
+        int progress = 0;
+        int maxProgress = 10;
+        while (progress <= maxProgress)
+        {
+            SendSequenceStatus("Playing",progress,maxProgress);
+            progress++;
+            yield return new WaitForSeconds(0.25f);
+        }
+        SendSequenceStatus("WaitForEnd");
+    }
+
+    protected override void ResetGame()
+    {
+        base.ResetGame();
+        Scene scene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(scene.name);
+    }
+
+    protected override void NextCommand()
+    {
+        base.NextCommand();
+        Debug.Log("Next Command detected");
+    }
+
+    protected override void PreviousCommand()
+    {
+        base.PreviousCommand();
+        Debug.Log("Previous Command detected");
+    }
+}
+
+```
+
+Run the application and you will see that a cube appears in the scene. You can try changing the 'Value' of the 'shape' parameter to get another shape.
+
+![Screenshot 2024-04-04 172309](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/486056e8-69ac-4db4-8098-9c22c5b11ba4)
+
+## When to increase the version number
+
+A 'Game Config' asset has a 'Version' field. This let's the API know when to update the configuration in the database.
+If you make changes to your configuration assets (anything connected to Game Config), you must increase the version number when working with the real API. If you do not do this, you will not see any change in your configuration. When working in 'Stand Alone Mode' you will not notice this problem, because the application doesn't download a real configuration from the database, but uses the configuration assets instead.
+
+## Localization
+The Living Tomorrow API supports localization. The language of the application can be set to the preferred language of the visitors. To retrieve this language, you can use 'Language' property of the 'LivingTomorrowGameManager'. Let's make a modification to the 'TimelineManagerSampleScene' script:
+
+> TimelineManagerSampleScene.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class TimelineManagerSampleScene : TimelineManagerBase
+{
+    private string language = "en";
+    protected override void Start()
+    {
+        base.Start();
+        LivingTomorrowGameManager.OnLoadingDone?.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleLoadingDone(XRConfig config)
+    {
+        SendSequenceStatus("Loading");
+        var languageParameter = LivingTomorrowGameManager.Instance?.Language;
+        if (languageParameter != null)
+        {
+            language = languageParameter;
+            Debug.Log($"Language: {language}");
+        }
+        LoadSceneObjects();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        LivingTomorrowGameManager.OnLoadingDone?.RemoveListener(HandleLoadingDone);
+    }
+
+    private void LoadSceneObjects()
+    {
+        var shapeName = GetStringParam("shape");
+        if (shapeName != null)
+        {
+            GameObject shape = null;
+
+            switch (shapeName)
+            {
+                case "cube":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    break;
+                case "sphere":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    break;
+                case "cylinder":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    break;
+                default:
+                    Debug.LogError("Invalid shape name: " + shapeName);
+                    break;
+            }
+
+            if (shape != null)
+            {
+                shape.transform.position = Vector3.zero; // Set the position to the scene origin
+            }
+        }
+        else
+        {
+            Debug.LogError("Shape parameter is not provided!");
+        }
+
+        SendSequenceStatus("WaitForStart");
+    }
+
+    protected override void PlayCommand()
+    {
+        base.PlayCommand();
+        var sequenceName = _sequenceStatus?.sequenceName;
+        switch (sequenceName)
+        {
+            case "WaitForStart":
+                SendSequenceStatus("Playing");
+                StartCoroutine(PlayAnimation());
+                break;
+            case "WaitForEnd":
+                SendSequenceStatus("Ended");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator PlayAnimation()
+    {
+        int progress = 0;
+        int maxProgress = 10;
+        while (progress <= maxProgress)
+        {
+            SendSequenceStatus("Playing",progress,maxProgress);
+            progress++;
+            yield return new WaitForSeconds(0.25f);
+        }
+        SendSequenceStatus("WaitForEnd");
+    }
+
+    protected override void ResetGame()
+    {
+        base.ResetGame();
+        Scene scene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(scene.name);
+    }
+
+    protected override void NextCommand()
+    {
+        base.NextCommand();
+        Debug.Log("Next Command detected");
+    }
+
+    protected override void PreviousCommand()
+    {
+        base.PreviousCommand();
+        Debug.Log("Previous Command detected");
+    }
+}
+
+```
+
+The language parameter is a global parameter is built into every configuration.
+
+## Conclusion
+Using configuration parameters is a great tool to allow customization in your application. While not every application can benefit from this, we offer this feature as an option for those who want to use it. However, we strongly recommend that you implement the 'Language' parameter if your application already supports localization.
 
