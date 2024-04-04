@@ -24,6 +24,14 @@ Now create an empty 'GameObject' called 'TimelineManagerSampleScene' in your sce
 
 This TimelineManager is now ready to use. Please note that there should be only one script deriving from 'TimelineManagerBase' running in a scene at the same time. If you have multiple scenes with a 'SceneConfig' asset, you must repeat this process for each scene.
 
+## Web Socket Simulator
+
+When using 'Stand Alone Mode' you can use the 'Web Socket Simulator' to simulate server side commands and behaviour. To find it, go to 'LT_CMS' in the scene hierarchy and reveal the child objects. There you will find an object called 'WebSocketSimulator'. Open it in the inspector. After you start the application you will see that the command buttons have become active and that status information is displayed:
+ 
+![Screenshot 2024-04-04 134514](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/e791d3ee-4838-4384-8217-d4ae78fbb53d)
+
+This simulator will become useful after we add more code to our TimelineManager.
+
 ## Sending a status update
 
 To send a status update to the API, you can use the 'SendSequenceStatus' method of the 'TimelineManagerBase' class. This method has multiple overloads, but we will be using the overload with a single string argument for now. This argument is called 'sequenceName'. This refers to the 'Sequence Name' of a 'SequenceConfig' asset. We want tell the API that the 'SampleScene' has arrived at its first sequence. The first 'SequenceConfig' for SampleScene is 'Loading'.
@@ -226,7 +234,7 @@ public class TimelineManagerSampleScene : TimelineManagerBase
     {
         int progress = 0;
         int maxProgress = 10;
-        while (progress >= maxProgress)
+        while (progress <= maxProgress)
         {
             SendSequenceStatus("Playing",progress,maxProgress);
             progress++;
@@ -236,8 +244,115 @@ public class TimelineManagerSampleScene : TimelineManagerBase
     }
 }
 ```
-We have also added a status update after 'Playing' has finished: 'WaitForEnd'. Because 'WaitForEnd' has a status of 'Idle' we must also add this to the 'PlayCommand' method. We have replaced the if statement with a switch statement to be able to handle multiple sequence names.
+We have also added a status update after 'Playing' has finished: 'WaitForEnd'. Because 'WaitForEnd' has a status of 'Idle' we must also take this into consideration in the 'PlayCommand' method. We have replaced the if statement with a switch statement to be able to handle multiple sequence names.
 
+Before we continue, we can test our work using the 'Web Socket Simulator'. Open the simulator in the inspector and run your application.
+After a few seconds you will see that the application has arrived at the 'Sequence' called "WaitForStart" of the 'Scene' called 'SampleScene':
+
+![Screenshot 2024-04-04 142646](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/95cf686d-13bf-4e4d-be24-71e23d7049d0)
+
+The 'Status' is 'ForceIdle', so the application requires a manual play command. Click the 'Play/Continue' button in the 'Web Socket Simulator' inspector. You will see that the 'Sequence' is set to 'Playing' and that the 'Progress' is increasing and is displayed in percentages. Next you will see that the 'Sequence' has arrived at 'WaitForEnd', which has a status of 'Idle'. A status of 'Idle' means that the application is expecting an automatic 'Play' command. We will be manually sending a 'Play' command for now. Press 'Play/Continue'. Finally, you will see that the 'Sequence' is set to 'Ended' with a status of 'Ended'.
+
+## Restart
+We have not implemented the 'Restart' command yet in the 'TimelineManagerSampleScene'. To do this we will override the 'ResetGame' method. When the API sends the application a 'Restart' command, the entire application must reset its state. Because we only have one scene for this tutorial, we will simply reload the active scene.
+
+> TimelineManagerSampleScene.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class TimelineManagerSampleScene : TimelineManagerBase
+{
+    protected override void Start()
+    {
+        base.Start();
+        LivingTomorrowGameManager.OnLoadingDone?.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleLoadingDone(XRConfig config)
+    {
+        SendSequenceStatus("Loading");
+        StartCoroutine(LoadSceneObjects());
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        LivingTomorrowGameManager.OnLoadingDone?.RemoveListener(HandleLoadingDone);
+    }
+
+    private IEnumerator LoadSceneObjects()
+    {
+        yield return new WaitForSeconds(3);
+        SendSequenceStatus("WaitForStart");
+    }
+
+    protected override void PlayCommand()
+    {
+        base.PlayCommand();
+        var sequenceName = _sequenceStatus?.sequenceName;
+        switch (sequenceName)
+        {
+            case "WaitForStart":
+                SendSequenceStatus("Playing");
+                StartCoroutine(PlayAnimation());
+                break;
+            case "WaitForEnd":
+                SendSequenceStatus("Ended");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator PlayAnimation()
+    {
+        int progress = 0;
+        int maxProgress = 10;
+        while (progress <= maxProgress)
+        {
+            SendSequenceStatus("Playing",progress,maxProgress);
+            progress++;
+            yield return new WaitForSeconds(0.25f);
+        }
+        SendSequenceStatus("WaitForEnd");
+    }
+
+    protected override void ResetGame()
+    {
+        base.ResetGame();
+        Scene scene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(scene.name);
+    }
+}
+
+```
+
+We can now test the application again, but before pressing play we can enable the 'Simulate Automaic Commands' checkbox of the 'Web Socket Simulator'. Start the application and observe the 'Web Socket Simulator'. You will notice that you no longer have to press the 'Play/Continue' button when at the 'WaitForEnd' sequence. This is because the 'Web Socket Simulator' will do this automatically for an 'Idle' status. Finally you will see that the application automatically restarts when it arrives at 'Ended', because the 'Web Socket Simulator' sends an automatic 'Restart' when it detects an 'Ended' status. The 'Web Socket Simulator' is simulating the behavior of the real API.
+
+## Next and Previous
+To implement the 'Next' and the 'Previous' commands we can override the following methods:
+
+```C#
+protected override void NextCommand()
+{
+    base.NextCommand();
+    Debug.Log("Next Command detected");
+}
+
+protected override void PreviousCommand()
+{
+    base.PreviousCommand();
+    Debug.Log("Previous Command detected");
+}
+```
+
+The implementation of these methods depends on the needs of your application. For most of the applications at Living Tomorrow, these commands allow you to switch back and forth between scenes or to skip a lengthy sequence. Because we are using a very simple scene in this tutorial, we will not go further into detail with these commands and conclude this part of the tutorial.
+
+## Conclusion
+You now know how to implement the various commands and how to send status updates to the API using a TimelineManager. We can test our implementation using the 'Web Socket Simulator'. Remember that sending the correct status updates to the API will help synchronize your application on multiple devices and will give useful information to the host during a tour at Living Tomorrow.
 
    
 
