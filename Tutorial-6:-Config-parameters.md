@@ -3,7 +3,7 @@ You may have noticed that we have ignored 'Parameters' when creating the 'Config
 ## Global and scene specific parameters.
 Parameters can be configured on 'Game Config' assets and on 'Scene Config' assest. 
 
-Paremeters of a 'Game Config' can be accessed using the 'LivingTomorrowGameManager' class throughout the whole application. That's why they are called 'Global'.
+Parameters of a 'Game Config' can be accessed using the 'LivingTomorrowGameManager' class throughout the whole application. That's why they are called 'Global'.
 
 Parameters of a 'Scene Config' can only be accessed when attaching a 'Scene Config' asset to a 'TimelineManagerBase' derived class. These parameters are only relevant for a specific scene.
 
@@ -54,5 +54,11 @@ In this script we first wait for the loading procedure to be done, because the c
 Let's attach this script to the 'AudioSource' in our scene. Set the 'Audio Source' field of the 'Volume Handler' script component to the 'Audio Source' component.
 
 ![Screenshot 2024-04-04 163426](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/09d2424c-4797-46a4-bbc0-979d9e9c5f35)
+
+Run the application. You will see that the 'Volume' has changed to 0.3 after the loading procedure has finished.
+
+## Adding a scene parameter
+
+
 
 
