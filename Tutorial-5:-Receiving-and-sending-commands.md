@@ -354,6 +354,4 @@ The implementation of these methods depends on the needs of your application. Fo
 ## Conclusion
 You now know how to implement the various commands and how to send status updates to the API using a TimelineManager. We can test our implementation using the 'Web Socket Simulator'. Remember that sending the correct status updates to the API will help synchronize your application on multiple devices and will give useful information to the host during a tour at Living Tomorrow.
 
-   
-
-
+[Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-6:-Config-parameters)
