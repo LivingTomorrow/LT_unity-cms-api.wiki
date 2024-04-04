@@ -1,4 +1,4 @@
-You may have noticed that we have ignored 'Parameters' when creating the 'Config' assets. These parameters allow your application to be customized by Living Tomorrow.
+You may have noticed that we have ignored 'Parameters' when creating the 'Config' assets. These parameters allow your application to be customized by Living Tomorrow. We will learn how to use these parameters now.
 
 ## Global and scene specific parameters.
 Parameters can be configured on 'Game Config' assets and on 'Scene Config' assest. 
