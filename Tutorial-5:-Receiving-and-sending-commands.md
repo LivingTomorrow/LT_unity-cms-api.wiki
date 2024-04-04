@@ -159,6 +159,84 @@ public class TimelineManagerSampleScene : TimelineManagerBase
 }
 
 ```
+In the 'PlayCommand' method we check if the current 'sequenceName' is 'WaitForStart'. Then we send a status update to tell the API that the application has entered the 'Playing' state.
+
+## Sending status update with progress
+
+The 'SendSequenceStatus' has overloads that allow us to send minor state updates within a sequence. For this we can use the 'progress' and 'maxProgress' arguments.
+
+For example: If we want to tell the API that there are 10 steps in the "Playing" sequence and the application is on step 3 we can do this:
+```
+SendSequenceStatus("Playing",3,10);
+```
+
+We will add a new IEnumerator method to the 'TimelineManagerSampleScene' script so we can simulte that something is playing during the 'Playing' sequence.
+
+> TimelineManagerSampleScene.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using System.Collections;
+using UnityEngine;
+
+public class TimelineManagerSampleScene : TimelineManagerBase
+{
+    protected override void Start()
+    {
+        base.Start();
+        LivingTomorrowGameManager.OnLoadingDone?.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleLoadingDone(XRConfig config)
+    {
+        SendSequenceStatus("Loading");
+        StartCoroutine(LoadSceneObjects());
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        LivingTomorrowGameManager.OnLoadingDone?.RemoveListener(HandleLoadingDone);
+    }
+
+    private IEnumerator LoadSceneObjects()
+    {
+        yield return new WaitForSeconds(3);
+        SendSequenceStatus("WaitForStart");
+    }
+
+    protected override void PlayCommand()
+    {
+        base.PlayCommand();
+        var sequenceName = _sequenceStatus?.sequenceName;
+        switch (sequenceName)
+        {
+            case "WaitForStart":
+                SendSequenceStatus("Playing");
+                StartCoroutine(PlayAnimation());
+                break;
+            case "WaitForEnd":
+                SendSequenceStatus("Ended");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator PlayAnimation()
+    {
+        int progress = 0;
+        int maxProgress = 10;
+        while (progress >= maxProgress)
+        {
+            SendSequenceStatus("Playing",progress,maxProgress);
+            progress++;
+            yield return new WaitForSeconds(0.25f);
+        }
+        SendSequenceStatus("WaitForEnd");
+    }
+}
+```
+We have also added a status update after 'Playing' has finished: 'WaitForEnd'. Because 'WaitForEnd' has a status of 'Idle' we must also add this to the 'PlayCommand' method. We have replaced the if statement with a switch statement to be able to handle multiple sequence names.
 
 
    
