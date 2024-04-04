@@ -321,7 +321,9 @@ public class TimelineManagerSampleScene : TimelineManagerBase
 
 ```
 
-The language parameter is a global parameter is built into every configuration.
+We fetch the language parameter after the loading procedure is complete and log it to the console.
+
+The language parameter is a global parameter is built into every configuration. If your application already supports localization, we suggest that you use this instead of a language selection menu.
 
 ## Conclusion
 Using configuration parameters is a great tool to allow customization in your application. While not every application can benefit from this, we offer this feature as an option for those who want to use it. However, we strongly recommend that you implement the 'Language' parameter if your application already supports localization.
