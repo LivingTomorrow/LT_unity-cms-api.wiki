@@ -34,5 +34,5 @@ This package works with the following build targets:
 To learn how to use this package, we recommend that you follow our [tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-1:-Getting-Started).
 
 ## Possible features for future versions
-- Integration with CMS to allow custom media. This feature was cut from the '1.0.0' version of the package, but is present in existing applications at Living Tomorrow.
-- 'Asset Bundles' in configuration. This feature was cut from the '1.0.0' version because it would make integrations too complicated. This feature exist on existing applications at Living Tomorrow.
+- Integration with CMS to allow custom media. This feature was cut from the initial version of the package, but is present in existing applications at Living Tomorrow.
+- 'Asset Bundles' in configuration. This feature was cut from the initial version because it would make integrations too complicated. This feature exist on existing applications at Living Tomorrow.
