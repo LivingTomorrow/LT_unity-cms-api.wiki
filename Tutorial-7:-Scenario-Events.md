@@ -149,9 +149,9 @@ Next, we can press the 'Play/Continue' button of the 'Web Socket Simulator'. Let
 
 ![Screenshot 2024-04-05 110318](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/d43feecc-2f54-4b30-ad32-7e28c640e05b)
 
-This confirms that our 'Scenario Events' work. The implementation of these events will have to be done by 'Living Tomorrow'.
+This confirms that our 'Scenario Events' work. 'Scenario Events' only serve as a trigger. Living Tomorrow can decide what happens when these events are triggered.
 
 ## Conclusion
-'Scenario Events' are simple to create and use. They allow your application to interact with the demonstration zones in countless ways.
+'Scenario Events' are simple and easy to use. They allow your application to interact with the demonstration zones at Living Tomorrow in countless ways.
 
 [Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-8:-App-laucher)
