@@ -26,6 +26,6 @@ In most cases you won't have to do any work to be able to support the app launch
 
 This concludes the tutorial. We hope you found it useful ☺️. 
 
-If you have questions or suggestions, you can visit the [discussion page](https://github.com/LivingTomorrow/LT_unity-cms-api/discussions/categories).
+If you have any questions or suggestions, you can visit the [discussion page](https://github.com/LivingTomorrow/LT_unity-cms-api/discussions/categories).
 
-If you want to report a problem, feel free create an [issue](https://github.com/LivingTomorrow/LT_unity-cms-api/issues).
+If you wish to report a problem, feel free create an [issue](https://github.com/LivingTomorrow/LT_unity-cms-api/issues).
