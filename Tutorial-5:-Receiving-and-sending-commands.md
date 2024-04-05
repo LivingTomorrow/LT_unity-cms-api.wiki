@@ -121,7 +121,7 @@ If we send a status update with sequence with a status of 'Idle' or 'ForceIdle' 
 ![Screenshot 2024-04-04 112627](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/db174d54-424e-45be-ad65-c2feb1d719c5)
 
 Make sure that the 'Status' field is set to 'Force Idle'. We choose 'Force Idle' because we want a manual play command at the start of our application, not an automatic one.
-It is important to have at least one 'Force Idle' status in your application so there can be a predefined starting point. 
+It is important to have at least one 'Force Idle' status in your application so there can be a predefined starting point. We recommend that you use a 'Force Idle' instead of a play button in your application. 
 
 To handle a 'Play' command, we override the 'PlayCommand' method in our 'TimelineManagerSampleScene' script:
 > TimelineManagerSampleScene.cs | C#
