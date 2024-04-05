@@ -1,10 +1,10 @@
 In this tutorial, we will add the LT_CMS GameObject to a scene. This GameObject contains all of the essential scripts for communication with the API. This GameObject makes use of [DontDestroyOnLoad](https://docs.unity3d.com/ScriptReference/Object.DontDestroyOnLoad.html), which causes LT_CMS to be preserved between scene loads.
 
 ## Choosing a scene
-You only need to add 'LT_CMS' to one scene, because it will remain between scene loads. In most cases you should choose the first scene that is loaded during the flow of your application. You can also create a new scene just to load in Living Tomorrow data and load the rest of the scenes afterwards. For this tutorial we will be using the SampleScene that came with the 3D Core template.
+You only need to add 'LT_CMS' to one scene, because it will remain between scene loads. In most cases you should choose the first scene that is loaded during the flow of your application. You can also create a new scene for 'LT_CMS' to load in Living Tomorrow data and load the rest of the scenes afterwards. For this tutorial we will be using the 'SampleScene' that came with the 3D Core template.
 
-## Creating an instance
-To create an instance of LT_CMS, go to the hierarchy window of your scene. Click the plus icon or right click to open a context menu. Make sure you have selected the root of the scene hierarchy. You can now click on 'LivingTomorrow > LT_CMS'
+## Creating LT_CMS
+To add 'LT_CMS' to a scene, go to the hierarchy window of your scene. Click the plus icon or right click to open a context menu. Make sure you have selected the root of the scene hierarchy. You can now click on 'LivingTomorrow > LT_CMS'
  
 ![Screenshot 2024-04-03 102206](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/c87a2816-b3ba-46e3-940c-96d9d24f12b0)
 
