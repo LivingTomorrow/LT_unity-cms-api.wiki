@@ -10,7 +10,7 @@ You can find the 'Company Name' and 'Product Name' in the 'Player Settings' of y
 
 ![Screenshot 2024-04-05 131458](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/b19dd2ee-61b8-4898-bff8-e8bf6fbf8076)
 
-If you want to know what the identifier looks like for your application, you must find 'Bundle identifier' or 'Package Name' in the 'Player Settings' of your build platform. The exact location of this field will depend on you editor version and build platform. You can also manually override the field.
+If you want to know what the identifier looks like for your application, look for 'Bundle identifier' or 'Package Name' in the 'Player Settings' of your build platform. The exact location of this field will depend on you editor version and build platform. You can also manually override the field.
 
 Android example:
 
