@@ -10,20 +10,21 @@ You can find the 'Company Name' and 'Product Name' in the 'Player Settings' of y
 
 ![Screenshot 2024-04-05 131458](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/b19dd2ee-61b8-4898-bff8-e8bf6fbf8076)
 
-If you want to know what the identifier looks like for your application, look for 'Bundle identifier' or 'Package Name' in the 'Player Settings' of your build platform. The exact location of this field will depend on you editor version and build platform. You can also manually override the field.
+If you want to know what the identifier looks like for your application, look for a 'Bundle identifier' field or a 'Package Name' field in the 'Player Settings' of your build platform. The exact location of this field will depend on your editor version and build platform. You can also manually override the field.
 
 Android example:
 
 ![Screenshot 2024-04-05 131700](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/3d455cc0-d4a4-4cbe-b40a-c5351e5e2601)
 
 ## iOS Support
-If your application needs to run on iOS devices, you must configure a 'URL scheme'. You will find this at the iOS 'Player Settings'. Look for 'Supported URL schemes'. Set the 'Size' to 1 or increase the number if your application already has a url scheme. Then add a url scheme. You can use the same naming convention as the application identifier.
+If your application needs to run on iOS devices, you must configure a 'URL scheme'. You will find this in the iOS 'Player Settings'. Look for 'Supported URL schemes'. Set the 'Size' to 1 or increase the number if your application already has a url scheme. Then add a url scheme. You can use the same naming convention as the application identifier.
 
 ![Screenshot 2024-04-05 131943](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/966aaf5e-a161-4c1d-a9b4-3cdff106bb6a)
 
 ## Conclusion
 In most cases you won't have to do any work to be able to support the app launcher feature. If you are ready to deploy your application at Living Tomorrow, you may provide us with your application identifiers so we can launch your application.
 
+## The End
 This concludes the tutorial. We hope you found it useful ☺️. 
 
 If you have any questions or suggestions, you can visit the [discussion page](https://github.com/LivingTomorrow/LT_unity-cms-api/discussions/categories).
