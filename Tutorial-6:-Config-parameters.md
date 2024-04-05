@@ -1,18 +1,18 @@
-You may have noticed that we have ignored 'Parameters' when creating the 'Config' assets. These parameters allow your application to be customized by Living Tomorrow. We will learn how to use these parameters now.
+You may have noticed that we have ignored 'Parameters' when creating the 'Config' assets. 'Parameters' allow your application to be customized by Living Tomorrow.
 
 ## Global and scene specific parameters.
-Parameters can be configured on 'Game Config' assets and on 'Scene Config' assest. 
+Parameters can be configured on 'Game Config' assets and on 'Scene Config' assets. 
 
-Parameters of a 'Game Config' can be accessed using the 'LivingTomorrowGameManager' class throughout the whole application. That's why they are called 'Global'.
+Parameters of a 'Game Config' can be accessed using the 'LivingTomorrowGameManager' class throughout the whole application. That's why they are called 'Global Parameters'.
 
 Parameters of a 'Scene Config' can only be accessed when attaching a 'Scene Config' asset to a 'TimelineManagerBase' derived class. These parameters are only relevant for a specific scene.
 
 ## Adding Global Parameters
-Open the 'GameConfig' asset (found in 'Assets/LivingTomorrow/Config') in the inspector. Find the 'Global Int Parameters' field and expand it by clicking the arrow. Let's add an element to the list by clicking the plus icon. We will create a parameter that will allow for the audio volume to be changed. Fill in all of the fields like so:
+Open the 'GameConfig' asset (found in 'Assets/LivingTomorrow/Config') in the inspector. Find the 'Global Int Parameters' field and expand it by clicking the arrow. Let's add an element to the list by clicking the plus icon. We will create a parameter that will allow for audio volume to be changed. Fill in all of the fields like so:
 
 ![Screenshot 2024-04-04 161009](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/99524238-6f34-413b-8c06-c9f2c397634a)
 
-We have set the 'Id' to 'volume'. We will use this 'Id' later to retrieve the value of this parameter. We also have a default value of 30 and a min and a max value. The 'Advanced' field can be left as is. If 'Advanced' is checked you communicate to Living Tomorrow employees that changing the parameter value may cause problems.
+We have set the 'Id' to 'volume'. We will use this 'Id' later to retrieve the value of the parameter. We have a default value of 30 and a min 0 and a max 100 value. The 'Advanced' field can be left as is. If 'Advanced' is checked, you communicate to Living Tomorrow employees that changing the parameter value may cause unexpected results.
 
 ## Getting a Global Parameter value
 
@@ -49,9 +49,9 @@ public class VolumeHandler : MonoBehaviour
     }
 }
 ```
-In this script we first wait for the loading procedure to be done, because the configuration needs to be loaded in first. We then retrieve the value of the parameter using the 'GetIntParam' method of the 'LivingTomorrowGameManager'. Finally, we set the volume of the 'AudioSource'.
+In this script, we first wait for the loading procedure to be done, because the configuration needs to be loaded in first. We then retrieve the value of the 'volume' parameter using the 'GetIntParam' method of the 'LivingTomorrowGameManager'. Finally, we set the volume of the 'AudioSource'.
 
-Let's attach this script to the 'AudioSource' in our scene. Set the 'Audio Source' field of the 'Volume Handler' script component to the 'Audio Source' component.
+Let's attach this script to the 'AudioSource' in our scene as a script component. Set the 'Audio Source' field of the 'Volume Handler' script component to the 'Audio Source' component.
 
 ![Screenshot 2024-04-04 163426](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/09d2424c-4797-46a4-bbc0-979d9e9c5f35)
 
@@ -64,11 +64,11 @@ Find the 'SampleScene' asset in 'Assets/LivingTomorrow/Config/Scenes' and open i
 ![afbeelding](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/25b81e00-f02a-40b2-836b-7d7efb07b10d)
 
 We have provided the option to choose between a cube, sphere and triangle with a default value of 'cube'.
-For a 'String Parameter' it is important to understand that the 'Options' field refers to the options of a drop down menu. This dropdown menu can be used by employees at Living Tomorrow on specialized dashboard to change the value of the parameter.
+For a 'String Parameter' it is important to understand that the 'Options' field refers to the options of a drop down menu. This dropdown menu can be used by employees at Living Tomorrow on a specialized dashboard used to edit configurations.
 
 ## Getting a scene parameter value
 
-We can test the 'shape' scene parameter by modifying the 'TimelineManagerSampleScene' script. To retrieve the parameter, use the 'GetStringParam' method. After getting the value of the 'shape' parameter, we can use a switch statement to determine which shape needs to be spawned. The modified script:
+We can test the 'shape' scene parameter by modifying the 'TimelineManagerSampleScene' script. To retrieve the parameter, use the 'GetStringParam' method. After getting the value of the 'shape' parameter, we can use a switch statement to determine which shape needs to be created. The modified script:
 
 > TimelineManagerSampleScene.cs | C#
 ```C#
@@ -186,17 +186,17 @@ public class TimelineManagerSampleScene : TimelineManagerBase
 
 ```
 
-Run the application and you will see that a cube appears in the scene. You can try changing the 'Value' of the 'shape' parameter to get another shape.
+Run the application again. You will see that a cube appears in the scene. You can try changing the 'Value' of the 'shape' parameter to get another shape.
 
 ![Screenshot 2024-04-04 172309](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/486056e8-69ac-4db4-8098-9c22c5b11ba4)
 
 ## When to increase the version number
 
-A 'Game Config' asset has a 'Version' field. This let's the API know when to update the configuration in the database.
-If you make changes to your configuration assets (anything connected to Game Config), you must increase the version number when working with the real API. If you do not do this, you will not see any change in your configuration. When working in 'Stand Alone Mode' you will not notice this problem, because the application doesn't download a real configuration from the database, but uses the configuration assets instead.
+A 'Game Config' asset has a 'Version' field. This tells the API the version the configuration in the Living Tomorrow database.
+If you make changes to your configuration assets (anything connected to Game Config), you must increase the version number when working with the real API. If you do not do this, the configuration will not be changed in the database. When working in 'Stand Alone Mode' you will not notice any problems, because the application doesn't download a real configuration from the database, but uses the configuration assets instead.
 
 ## Localization
-The Living Tomorrow API supports localization. The language of the application can be set to the preferred language of the visitors. To retrieve this language, you can use 'Language' property of the 'LivingTomorrowGameManager'. Let's make a modification to the 'TimelineManagerSampleScene' script:
+The Living Tomorrow API supports localization by using a built in parameter. The language of the application can be set to the preferred language of the visitor group during a tour at Living Tomorrow. To retrieve this language, you can use 'Language' property of the 'LivingTomorrowGameManager'. This property returns a [language code](https://en.wikipedia.org/wiki/Language_code). Let's make a modification to the 'TimelineManagerSampleScene' script:
 
 > TimelineManagerSampleScene.cs | C#
 ```C#
@@ -321,9 +321,17 @@ public class TimelineManagerSampleScene : TimelineManagerBase
 
 ```
 
-We fetch the language parameter after the loading procedure is complete and log it to the console.
+In this script, we fetch the language parameter after the loading procedure is complete and log it to the console.
 
 The language parameter is a global parameter is built into every configuration. If your application already supports localization, we suggest that you use this instead of a language selection menu.
+
+The current supported language codes are:
+- en (English)
+- nl (Dutch)
+- de (German)
+- fr (French)
+
+> These are the supported languages at the time of writing this tutorial.
 
 ## Conclusion
 Using configuration parameters is a great tool to allow customization in your application. While not every application can benefit from this, we offer this feature as an option for those who want to use it. However, we strongly recommend that you implement the 'Language' parameter if your application already supports localization.
