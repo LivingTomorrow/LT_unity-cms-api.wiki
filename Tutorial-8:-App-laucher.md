@@ -22,7 +22,7 @@ If your application needs to run on iOS devices, you must configure a 'URL schem
 ![Screenshot 2024-04-05 131943](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/966aaf5e-a161-4c1d-a9b4-3cdff106bb6a)
 
 ## Conclusion
-In most cases you won't have to do any work to be able to support the app launcher feature. If you are ready to deploy your application at Living Tomorrow, you may provide us with your application identifiers so we can launch your app.
+In most cases you won't have to do any work to be able to support the app launcher feature. If you are ready to deploy your application at Living Tomorrow, you may provide us with your application identifiers so we can launch your application.
 
 This concludes the tutorial. We hope you found it useful ☺️. 
 
