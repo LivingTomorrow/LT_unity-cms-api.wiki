@@ -349,7 +349,7 @@ protected override void PreviousCommand()
 }
 ```
 
-The implementation of these methods depends on the needs of your application. For most of the applications at Living Tomorrow, these commands allow you to switch back and forth between scenes or allow you to skip or replay a longer sequence. Because we are using a very simple scene in this tutorial, we will not go further into detail with these commands and conclude this part of the tutorial.
+The implementation of these methods depends on the needs of your application. For most of the applications at Living Tomorrow, these commands allow you to switch back and forth between scenes or allow you to skip or replay a longer sequence. Because we are using a very simple scene in this tutorial, we will not go further into detail with these commands. This concludes this part of the tutorial.
 
 ## Conclusion
 You now know how to implement the various commands and how to send status updates to the API using a TimelineManager. We can test our implementation using the 'Web Socket Simulator'. Remember that sending the correct status updates to the API will help synchronize your application on multiple devices and will give useful information to the host during a tour at Living Tomorrow.
