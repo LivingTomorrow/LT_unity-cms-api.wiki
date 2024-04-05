@@ -6,7 +6,7 @@ The canvas contains a 'TextMeshPro' text with a placeholder text "Loading..." an
 
 ![Screenshot 2024-04-03 140312](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/176d0875-916e-44d3-b38e-4d1fe9b23615)
 
-We will also create a new script to handle some events so that the loading progress can be shown on the canvas. Find the 'LivingTomorrow' folder in the project window and create a subfolder called 'Scripts'. Inside the 'Scripts' folder, create a C# script called 'LoadingUIHandler'. Please have a look at the script below.
+We will also create a new script to handle some events so that the loading progress can be shown on the canvas. Find the 'LivingTomorrow' folder in the project window and create a subfolder called 'Scripts'. Inside the 'Scripts' folder, create a C# script called 'LoadingUIHandler'. Please have a look at the script below:
 
 > LoadingUIHandler.cs | C#
 ```C#
