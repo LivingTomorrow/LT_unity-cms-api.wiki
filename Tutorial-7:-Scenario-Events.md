@@ -1,0 +1,140 @@
+The API makes it possible to make something happen in the demonstration zone where your application is being shown. This could be something like opening a window, dimming lights, starting a video on a nearby screen or even turning on a vibration motor. For this reason 'Scenario Events' were introduced to our Unity projects. 'Scenario Events' allow your application to send an event to the API to trigger an action in the demonstration zone.
+
+## Adding Scenario Events
+To make use of 'Scenario Events' we must add them to the configuration of our application. Open the 'Game Config' asset found in 'Assets/LivingTomorrow/Config'. In the inspector, look for 'Scenario Events' and add two elements to the list by clicking the plus icon. We will add a 'Scenario Event' called 'PlayWaitingMusic' and another one called 'PlayBackgroundMusic'.
+
+![Screenshot 2024-04-05 101554](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/0df6d298-bcc8-4031-a1e3-bfde7a0168fc)
+
+We could use these events to play a some music in the background using the speakers of the demonstration zone.
+
+## Triggering Scenario Events
+
+We can trigger scenario events using any 'TimelineManagerBase' derived script. For this we can use the 'PublishScenarioEvent' method. This method takes a single string argument: the scenario event name.
+```C#
+PublishScenarioEvent("SomeEvent");
+```
+
+Let's modify the 'TimelineManagerSampleScene' script to make use of the 'PlayWaitingMusic' and 'PlayBackgroundMusic' events we created earlier:
+> TimelineManagerSampleScene.cs | C#
+```C#
+using LivingTomorrow.CMSApi;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class TimelineManagerSampleScene : TimelineManagerBase
+{
+    private string language = "en";
+    protected override void Start()
+    {
+        base.Start();
+        LivingTomorrowGameManager.OnLoadingDone?.AddListener(HandleLoadingDone);
+    }
+
+    private void HandleLoadingDone(XRConfig config)
+    {
+        SendSequenceStatus("Loading");
+        var languageParameter = LivingTomorrowGameManager.Instance?.Language;
+        if (languageParameter != null)
+        {
+            language = languageParameter;
+            Debug.Log($"Language: {language}");
+        }
+        PublishScenarioEvent("PlayWaitingMusic");
+        LoadSceneObjects();
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        LivingTomorrowGameManager.OnLoadingDone?.RemoveListener(HandleLoadingDone);
+    }
+
+    private void LoadSceneObjects()
+    {
+        var shapeName = GetStringParam("shape");
+        if (shapeName != null)
+        {
+            GameObject shape = null;
+
+            switch (shapeName)
+            {
+                case "cube":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    break;
+                case "sphere":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    break;
+                case "cylinder":
+                    shape = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                    break;
+                default:
+                    Debug.LogError("Invalid shape name: " + shapeName);
+                    break;
+            }
+
+            if (shape != null)
+            {
+                shape.transform.position = Vector3.zero; // Set the position to the scene origin
+            }
+        }
+        else
+        {
+            Debug.LogError("Shape parameter is not provided!");
+        }
+
+        SendSequenceStatus("WaitForStart");
+    }
+
+    protected override void PlayCommand()
+    {
+        base.PlayCommand();
+        var sequenceName = _sequenceStatus?.sequenceName;
+        switch (sequenceName)
+        {
+            case "WaitForStart":
+                SendSequenceStatus("Playing");
+                PublishScenarioEvent("PlayBackgroundMusic");
+                StartCoroutine(PlayAnimation());
+                break;
+            case "WaitForEnd":
+                SendSequenceStatus("Ended");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator PlayAnimation()
+    {
+        int progress = 0;
+        int maxProgress = 10;
+        while (progress <= maxProgress)
+        {
+            SendSequenceStatus("Playing",progress,maxProgress);
+            progress++;
+            yield return new WaitForSeconds(0.25f);
+        }
+        SendSequenceStatus("WaitForEnd");
+    }
+
+    protected override void ResetGame()
+    {
+        base.ResetGame();
+        Scene scene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(scene.name);
+    }
+
+    protected override void NextCommand()
+    {
+        base.NextCommand();
+        Debug.Log("Next Command detected");
+    }
+
+    protected override void PreviousCommand()
+    {
+        base.PreviousCommand();
+        Debug.Log("Previous Command detected");
+    }
+}
+```
