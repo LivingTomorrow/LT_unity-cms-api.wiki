@@ -153,3 +153,8 @@ This confirms that our 'Scenario Events' work. The implementation of these event
 
 ## Conclusion
 'Scenario Events' are quite simple to create and use. They allow your application to interact with the demonstration zones in countless ways.
+This concludes the tutorial. We hope you found it useful. 
+
+If you have questions or suggestions you can visit the [discussion page](https://github.com/LivingTomorrow/LT_unity-cms-api/discussions/categories).
+
+If you want to report a problem you can create an [issue](https://github.com/LivingTomorrow/LT_unity-cms-api/issues).
