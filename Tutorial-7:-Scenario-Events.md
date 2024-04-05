@@ -1,15 +1,17 @@
-The API makes it possible to make something happen in the demonstration zone where your application is being shown. This could be something like opening a window, dimming lights, starting a video on a nearby screen or even turning on a vibration motor. For this reason 'Scenario Events' were introduced to our Unity projects. 'Scenario Events' allow your application to send an event to the API to trigger an action in the demonstration zone.
+The API makes it possible to make 'something' happen in the demonstration zone where your application is being shown. This could be something like opening a window, dimming lights, starting a video on a nearby screen or even turning on a vibration motor. That's why 'Scenario Events' were introduced to our Unity projects. 'Scenario Events' allow your application to send an event to the API to trigger an action in the demonstration zone.
 
 ## Adding Scenario Events
-To make use of 'Scenario Events' we must add them to the configuration of our application. Open the 'Game Config' asset found in 'Assets/LivingTomorrow/Config'. In the inspector, look for 'Scenario Events' and add two elements to the list by clicking the plus icon. We will add a 'Scenario Event' called 'PlayWaitingMusic' and another one called 'PlayBackgroundMusic'.
+To make use of 'Scenario Events', we must add them to the configuration of our application. Open the 'Game Config' asset found in 'Assets/LivingTomorrow/Config'. In the inspector, look for 'Scenario Events' and add two elements to the list by clicking the plus icon. Add these two 'Scenario Events':
+- PlayWaitingMusic
+- PlayBackgroundMusic
 
 ![Screenshot 2024-04-05 101554](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/0df6d298-bcc8-4031-a1e3-bfde7a0168fc)
 
-We could use these events to play a some music in the background using the speakers of the demonstration zone.
+We could use these events to play a some music in the background using the speakers of the demonstration zone while our application is running.
 
 ## Triggering Scenario Events
 
-We can trigger scenario events using any 'TimelineManagerBase' derived script. For this we can use the 'PublishScenarioEvent' method. This method takes a single string argument: the scenario event name.
+We can trigger scenario events inside any 'TimelineManagerBase' derived script. For this we can use the 'PublishScenarioEvent' method. This method takes a single string argument: the scenario event name. An example:
 ```C#
 PublishScenarioEvent("SomeEvent");
 ```
@@ -138,3 +140,16 @@ public class TimelineManagerSampleScene : TimelineManagerBase
     }
 }
 ```
+
+Let's run the application again. After the loading procedure is finished you will see the following log in the console:
+
+![Screenshot 2024-04-05 110108](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/f8556081-ab2e-4926-a4ac-757941924220)
+
+Next, we can press the 'Play/Continue' button of the 'Web Socket Simulator'. Let's have a look at the console again:
+
+![Screenshot 2024-04-05 110318](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/d43feecc-2f54-4b30-ad32-7e28c640e05b)
+
+This confirms that our 'Scenario Events' work. The implementation of these events will have to be done by 'Living Tomorrow'.
+
+## Conclusion
+'Scenario Events' are quite simple to create and use, but they bring a lot of possibilities with them.
