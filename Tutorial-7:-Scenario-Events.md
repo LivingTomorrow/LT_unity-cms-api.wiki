@@ -141,7 +141,7 @@ public class TimelineManagerSampleScene : TimelineManagerBase
 }
 ```
 
-Let's run the application again. After the loading procedure is finished you will see the following log in the console:
+Let's run the application. After the loading procedure has finished, you will see the following log in the console:
 
 ![Screenshot 2024-04-05 110108](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/f8556081-ab2e-4926-a4ac-757941924220)
 
@@ -152,4 +152,4 @@ Next, we can press the 'Play/Continue' button of the 'Web Socket Simulator'. Let
 This confirms that our 'Scenario Events' work. The implementation of these events will have to be done by 'Living Tomorrow'.
 
 ## Conclusion
-'Scenario Events' are quite simple to create and use, but they bring a lot of possibilities with them.
+'Scenario Events' are quite simple to create and use. They allow your application to interact with the demonstration zones in countless ways.
