@@ -1,4 +1,4 @@
-The 'app launcher' feature allows Living Tomorrow to remotely start your application. This feature is built into the package. You do not need two write any code to enable this feature, but there are a few things that need to be configured to make sure that app lauching works with your application. App launching works on Windows, Android and iOS.
+The 'app launcher' feature allows Living Tomorrow to remotely start your application. This feature is built into the package. You do not need two write any code to enable this feature, but there are a few things that need to be configured to make sure that app lauching works with your application. We support app launching on Windows, Android and iOS platforms.
 
 ## Application identifier
 
