@@ -328,3 +328,4 @@ The language parameter is a global parameter is built into every configuration. 
 ## Conclusion
 Using configuration parameters is a great tool to allow customization in your application. While not every application can benefit from this, we offer this feature as an option for those who want to use it. However, we strongly recommend that you implement the 'Language' parameter if your application already supports localization.
 
+[Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-7:-Scenario-Events)
