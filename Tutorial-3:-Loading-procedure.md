@@ -34,17 +34,17 @@ public class LoadingUIHandler : MonoBehaviour
     }
 }
 ```
-In this script we subscribe to the 'OnGameManagerLoadProgressUpdate' event and handle it using the 'HandleGameManagerLoadProgressUpdate' method. In this method we set the text to an interpolated string using the arguments received from the event. In this tutorial we make use of 'Canvas' and 'TextMeshPro'. It's fine if your project uses a different solution for UI, but you will need to modify the script to suit the needs of your project. 
+In this script, we subscribe to the 'OnGameManagerLoadProgressUpdate' event and handle it using the 'HandleGameManagerLoadProgressUpdate' method. In this method, we set the text to an interpolated string using the arguments received from the event. In this tutorial we make use of 'Canvas' and 'TextMeshPro'. It's no problem if your project uses a different solution for UI, but you will need to modify the script to suit the needs of your project. 
 
-Find the Canvas in the hierarchy window and open it in the inspector. Add a new component to it for the newly created 'LoadingUIHandler' script. Set the 'Loading Text' field to the text of the canvas.
+Find the Canvas in the hierarchy window and open it in the inspector. Add a new component to it for the newly created 'LoadingUIHandler' script. Set the 'Loading Text' field to the text of the canvas:
 
 ![Screenshot 2024-04-03 124747](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/efc377d4-94eb-4383-81be-e1aa3d5b5859)
 
-Now you can press the play button to test the application. Notice the changing text.
+Now you can run the application. Notice that the 'Loading...' text changes:
 
 ![afbeelding](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/d22caecc-22fa-4620-9d88-49137cca08d8)
 
-We will make a small change to the 'LoadingUIHandler' script so that the canvas disappears after the loading procedure has completed.
+We will make a small change to the 'LoadingUIHandler' script so that the canvas disappears after the loading procedure has completed:
 
 > LoadingUIHandler.cs | C#
 ```C#
@@ -82,6 +82,6 @@ public class LoadingUIHandler : MonoBehaviour
 If you run the application again you will see that the canvas gets disabled after the loading procedure has finished.
 
 ## Conclusion
-We have created a basic implementation of a loading screen using the loading data received from 'LT_CMS'. It is important to display the loading procedure in some way when you integrate your application with Living Tomorrow , so that it's easier to troubleshoot when something goes wrong.
+We have created a basic implementation of a loading screen using the loading data received from 'LT_CMS'. It is important to display the loading procedure in some way when you integrate your application with the Living Tomorrow API, so that it's easier for us to troubleshoot when something goes wrong.
 
 [Next tutorial](https://github.com/LivingTomorrow/LT_unity-cms-api/wiki/Tutorial-4:-Device-info)
