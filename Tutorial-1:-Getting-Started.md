@@ -32,6 +32,7 @@ Choose a name and a display name. The name will be used as an identifier to retr
 You may notice an error message: 'Sequences missing...'. We will ignore this message for now. Find the 'GameConfig' asset we created earlier and open it in the inspector. Add an entry to the 'Scene Configs' field by clicking the plus icon. Now assign a 'SceneConfig' asset. For the tutorial, we will be assigning the 'SampleScene' asset. If you have created multiple 'SceneConfig' assets, you can add more entries and assign them. Please note that the order of the elements matters. This means that the order of the 'SceneConfig' assets should be the same as the order in which the corresponding scenes are loaded in your application.
 
 ![Screenshot 2024-04-02 171643](https://github.com/LivingTomorrow/LT_unity-cms-api/assets/72869492/7864d0f3-f9df-4a0f-9139-363c3ddaabfb)
+
 You will notice that the error message in the 'Game Config' inspector has gone.
 
 ## Creating 'SequenceConfig' assets
