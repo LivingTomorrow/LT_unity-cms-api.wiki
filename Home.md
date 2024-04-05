@@ -35,4 +35,5 @@ To learn how to use this package, we recommend that you follow our [tutorial](ht
 
 ## Possible features for future versions
 - Integration with CMS to allow custom media. This feature was cut from the initial version of the package, but is present in existing applications at Living Tomorrow.
-- 'Asset Bundles' in configuration. This feature was cut from the initial version because it would make integrations too complicated. This feature exist on existing applications at Living Tomorrow.
+- Custom 'Asset Bundles' in configuration. This feature was cut from the initial version because it would make integrations too complicated. This feature exist on existing applications at Living Tomorrow.
+- A sample project.
