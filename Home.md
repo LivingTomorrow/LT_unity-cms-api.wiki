@@ -1,6 +1,6 @@
 # Living Tomorrow CMS API Documentation
 
-Welcome to the documentation for the Living Tomorrow CMS API! This documentation serves as a comprehensive guide for developers who wish to integrate the Living Tomorrow CMS API into their Unity projects. Whether you're building a game, an interactive experience, or any other type of application, this package provides the required scripts to easily integrate your project with the Living Tomorrow API.
+Welcome to the documentation for the Living Tomorrow CMS API Unity Package! This documentation serves as a comprehensive guide for developers who wish to integrate the Living Tomorrow CMS API into their Unity projects. Whether you're building a game, an interactive experience, or any other type of application, this package provides the required scripts to easily integrate your project with the Living Tomorrow API.
 
 ## Features
 
