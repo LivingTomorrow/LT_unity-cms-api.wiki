@@ -152,4 +152,4 @@ Next, we can press the 'Play/Continue' button of the 'Web Socket Simulator'. Let
 This confirms that our 'Scenario Events' work. The implementation of these events will have to be done by 'Living Tomorrow'.
 
 ## Conclusion
-'Scenario Events' are quite simple to create and use. They allow your application to interact with the demonstration zones in countless ways.
+'Scenario Events' are simple to create and use. They allow your application to interact with the demonstration zones in countless ways.
